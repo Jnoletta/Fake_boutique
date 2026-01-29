@@ -113,7 +113,12 @@ products.forEach((products, index) => {
 const my_cart = localStorage;
 const add_cart = document.querySelector(".cart-item");
 const btn_ajouter = document.querySelectorAll("#a");
+const total_qty_display = document.querySelector(".cart-badge");
 // const array = []
+
+
+
+window.addEventListener("DOMContentLoaded", renderCart)
 
 btn_ajouter.forEach((element, index) => {
   element.addEventListener("click", () => {
@@ -162,12 +167,51 @@ btn_ajouter.forEach((element, index) => {
     }
     // localStorage.clear()
     localStorage.setItem("tab", JSON.stringify(tab));
+
+    renderCart();
   });
 });
 
 function renderCart() {
   let tab = JSON.parse(localStorage.getItem("tab")) || [];
+  add_cart.innerHTML = "";
+  
+    tab.forEach(item => {
+    add_cart.innerHTML += `
+      <img class="cart-item__img" src="${item.image}" alt="" />
+      <div class="cart-item__info">
+        <div class="cart-item__top">
+          <strong>${item.name}</strong>
+          <span class="muted">${(item.price * item.qty).toFixed(2)}€</span>
+        </div>
+        <div class="cart-item__bottom">
+          <div class="qty">
+            <button class="qty__btn" type="button">-</button>
+            <span class="qty__value">${item.qty}</span>
+            <button class="qty__btn" type="button">+</button>
+          </div>
+          <button class="link-btn" type="button">Supprimer</button>
+        </div>
+      </div>
+    `;}) 
+
+    let total_qty = 0
+    
+    tab.forEach(product=> {
+    total_qty += product.qty
+    
+    });
+
+    console.log(total_qty)
+
+    total_qty_display.innerHTML = `
+    <span class="cart-badge">${total_qty}</span>
+    
+    `
 }
+
+{/* <span class="pill"></span> */}
+
 
 
 
